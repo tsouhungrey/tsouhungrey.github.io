@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>邹洪瑞 · Zachary Tsou</title>
+<meta name="description" content="邹洪瑞（Zachary Tsou）的个人主页 —— 武汉大学数学与统计学院 2025 级本科生。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* ===== 设计变量 ===== */
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --ink: #1a1b1f;
+    --ink-2: #4b4f57;
+    --ink-3: #8a8f99;
+    --line: rgba(26, 27, 31, 0.12);
+    --accent: #274690;
+    --accent-2: #b4552d;
+    --chip: rgba(39, 70, 144, 0.08);
+    --shadow: 0 10px 40px rgba(26, 27, 31, 0.07);
+    --radius: 18px;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="dark"] {
+    --bg: #101216;
+    --surface: #171a21;
+    --ink: #eceff4;
+    --ink-2: #b6bcc8;
+    --ink-3: #7b8494;
+    --line: rgba(236, 239, 244, 0.12);
+    --accent: #8fa8ff;
+    --accent-2: #e08b60;
+    --chip: rgba(143, 168, 255, 0.12);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background .3s ease, color .3s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  /* ===== 顶栏 ===== */
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: saturate(1.4) blur(12px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+  .brand small { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--ink-2); }
+  .nav-links a { position: relative; padding: 4px 0; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+    background: var(--accent); transition: width .25s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+  .theme-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    cursor: pointer; font-size: 15px; line-height: 1;
+    display: grid; place-items: center; transition: border-color .2s ease, transform .2s ease;
+  }
+  .theme-btn:hover { border-color: var(--accent); transform: rotate(-12deg); }
+
+  /* ===== 首屏 ===== */
+  .hero { position: relative; overflow: hidden; padding: 92px 0 84px; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+  .lockup { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+  .seal {
+    width: 54px; height: 54px; flex: none; border-radius: 50%;
+    background: #fff; padding: 2px; object-fit: cover; display: block;
+    box-shadow: 0 4px 16px rgba(26, 27, 31, 0.10), 0 0 0 1px var(--line);
+    transition: transform .3s ease;
+  }
+  .lockup:hover .seal { transform: rotate(-8deg); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+    font-weight: 500;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); display: inline-block; }
+  h1.name { font-family: var(--serif); font-weight: 700; font-size: clamp(46px, 7vw, 84px); line-height: 1.08; margin: 0; letter-spacing: .02em; }
+  .name-en { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); color: var(--ink-2); margin: 10px 0 0; font-weight: 400; letter-spacing: .06em; }
+  .tagline { margin: 26px 0 0; font-size: 17px; color: var(--ink-2); max-width: 34em; }
+  .tagline strong { color: var(--ink); font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); opacity: .92; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+
+  /* 首屏右侧：几何装饰 */
+  .motif { position: relative; aspect-ratio: 1 / 1; max-width: 320px; justify-self: end; width: 100%; }
+  .motif svg { width: 100%; height: 100%; display: block; }
+  .motif .ring { fill: none; stroke: var(--line); stroke-width: 1; }
+  .motif .curve { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 620; stroke-dashoffset: 620; animation: draw 2.6s ease forwards .3s; }
+  .motif .dot { fill: var(--accent-2); animation: pop .6s ease forwards 2.2s; transform-origin: center; transform: scale(0); }
+  .motif .ticks { stroke: var(--ink-3); stroke-width: 1; opacity: .55; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { transform: scale(1); } }
+  .hero::before {
+    content: "∫ ∂ ∑ π ∞"; position: absolute; right: -10px; bottom: -30px;
+    font-family: var(--serif); font-size: 180px; line-height: 1; letter-spacing: .04em;
+    color: var(--ink); opacity: .035; pointer-events: none; white-space: nowrap;
+  }
+
+  /* ===== 通用区块 ===== */
+  section.block { padding: 74px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+  .sec-no { font-family: var(--serif); font-size: 13px; color: var(--accent-2); letter-spacing: .08em; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3vw, 32px); margin: 0; letter-spacing: .02em; }
+  .sec-sub { color: var(--ink-3); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-left: auto; }
+
+  /* 关于 */
+  .about { display: grid; grid-template-columns: 1.4fr .9fr; gap: 48px; }
+  .about p { margin: 0 0 16px; font-size: 16.5px; color: var(--ink-2); }
+  .about p:last-child { margin-bottom: 0; }
+  .about p em { font-style: normal; color: var(--ink); border-bottom: 1px dashed var(--line); padding-bottom: 1px; }
+  .facts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 12px; box-shadow: var(--shadow); align-self: start; }
+  .facts h3 { margin: 0 0 16px; font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .08em; color: var(--ink-3); }
+  .fact { display: flex; gap: 6px; flex-direction: column; padding: 12px 0; border-top: 1px solid var(--line); }
+  .fact:first-of-type { border-top: none; padding-top: 0; }
+  .fact dt { font-size: 12px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; margin: 0; }
+  .fact dd { margin: 0; font-size: 15px; color: var(--ink); }
+
+  /* 方向 / 卡片 */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .card .ico { font-size: 22px; line-height: 1; margin-bottom: 16px; display: block; }
+  .card h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .tag { display: inline-block; margin-top: 16px; font-size: 12px; letter-spacing: .06em; color: var(--accent); background: var(--chip); padding: 3px 10px; border-radius: 999px; }
+
+  /* 项目占位 */
+  .placeholder {
+    border: 1px dashed color-mix(in srgb, var(--ink-3) 55%, transparent);
+    border-radius: var(--radius); padding: 30px 28px; text-align: center; color: var(--ink-3);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+  .placeholder strong { display: block; color: var(--ink-2); font-weight: 500; margin-bottom: 4px; }
+  .placeholder code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent-2); }
+
+  /* 联系 */
+  .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .contact a, .contact .item {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; transition: border-color .2s ease, transform .2s ease;
+  }
+  .contact a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact .ico { font-size: 20px; width: 42px; height: 42px; border-radius: 12px; background: var(--chip); display: grid; place-items: center; flex: none; }
+  .contact .meta { display: flex; flex-direction: column; min-width: 0; }
+  .contact .meta span { font-size: 12px; letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+  .contact .meta b { font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; font-size: 13px; color: var(--ink-3); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+  /* 入场动画 */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .motif .curve, .motif .dot { animation: none; stroke-dashoffset: 0; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* 响应式 */
+  @media (max-width: 980px) {
+    .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .hero { padding: 64px 0 56px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .motif { display: none; }
+    .about { grid-template-columns: 1fr; gap: 28px; }
+    .cards { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .nav-links { gap: 16px; font-size: 13px; }
+    .nav-links a.hide-sm { display: none; }
+    .sec-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">邹洪瑞 <small>Zachary Tsou</small></a>
+    <nav class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#focus" class="hide-sm">方向</a>
+      <a href="#projects" class="hide-sm">项目</a>
+      <a href="#contact">联系</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色" title="切换深浅色">◐</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="lockup">
+        <img class="seal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WabybliURoLYFLxbgwNcsDDcn4c" alt="武汉大学校徽" width="54" height="54">
+        <div class="eyebrow">Wuhan University · School of Mathematics and Statistics</div>
+      </div>
+      <h1 class="name">邹洪瑞</h1>
+      <p class="name-en">Zachary Tsou</p>
+      <p class="tagline"><strong>武汉大学数学与统计学院 2025 级本科生。</strong>这里是我对外的一扇小窗——记录我在学什么、在做什么，也放一些阶段性的思考。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#about">了解一下 <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="https://github.com/tsouhungrey" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="motif" aria-hidden="true">
+      <svg viewBox="0 0 320 320">
+        <circle class="ring" cx="160" cy="160" r="150"/>
+        <circle class="ring" cx="160" cy="160" r="108"/>
+        <circle class="ring" cx="160" cy="160" r="66"/>
+        <line class="ticks" x1="160" y1="4" x2="160" y2="18"/>
+        <line class="ticks" x1="160" y1="302" x2="160" y2="316"/>
+        <line class="ticks" x1="4" y1="160" x2="18" y2="160"/>
+        <line class="ticks" x1="302" y1="160" x2="316" y2="160"/>
+        <path class="curve" d="M30 210 C 80 60, 130 60, 160 160 S 240 260, 290 110"/>
+        <circle class="dot" cx="160" cy="160" r="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section class="block" id="about">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-no">§ 01</span>
+      <h2>关于我</h2>
+      <span class="sec-sub">About</span>
+    </div>
+    <div class="about">
+      <div>
+        <p>你好，我是<em>邹洪瑞</em>，英文名 <em>Zachary Tsou</em>。2025 年进入<em>武汉大学数学与统计学院</em>读本科，目前是一名大二学生。</p>
+        <p>我正在打数学的基础，也在慢慢摸索自己更喜欢的方向。这个主页会用来放我的学习笔记、做过的小项目，以及一些还没想清楚但值得写下来的东西。</p>
+        <p>页面内容会持续更新，现在先放一个简短的版本。如果你对数学、编程或者别的什么话题感兴趣，欢迎通过下面的方式找我聊聊。</p>
+      </div>
+      <dl class="facts">
+        <h3>QUICK FACTS</h3>
+        <div class="fact"><dt>姓名</dt><dd>邹洪瑞 / Zachary Tsou</dd></div>
+        <div class="fact"><dt>学校</dt><dd>武汉大学 · 数学与统计学院</dd></div>
+        <div class="fact"><dt>年级</dt><dd>2025 级本科生</dd></div>
+        <div class="fact"><dt>方向</dt><dd>数学（方向探索中）</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 我在做什么 ===== -->
+<section class="block" id="focus">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-no">§ 02</span>
+      <h2>正在做的事</h2>
+      <span class="sec-sub">Focus</span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="ico" aria-hidden="true">∮</span>
+        <h3>数学基础</h3>
+        <p>跟着学院的培养方案打基础，课后整理自己的笔记和习题思路，把「会做」变成「讲得清」。</p>
+        <span class="tag">进行中</span>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">⌘</span>
+        <h3>计算与编程</h3>
+        <p>用代码辅助理解数学，偶尔写一些小工具和脚本，也在学习怎么把东西做得干净好用。</p>
+        <span class="tag">进行中</span>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">✎</span>
+        <h3>记录与分享</h3>
+        <p>把学过的东西写下来，放一些短笔记和阶段性总结，也欢迎指出其中的错误。</p>
+        <span class="tag">慢慢积累</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 项目 ===== -->
+<section class="block" id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-no">§ 03</span>
+      <h2>项目与作品</h2>
+      <span class="sec-sub">Projects</span>
+    </div>
+    <!-- 之后有项目了，把下面的 .placeholder 换成 .card 结构复制即可 -->
+    <div class="placeholder">
+      <strong>作品正在整理中</strong>
+      这里会陆续放上我的项目、笔记和作品。<br>
+      想先看看我的代码，可以去 <code>github.com/tsouhungrey</code>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section class="block" id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-no">§ 04</span>
+      <h2>联系我</h2>
+      <span class="sec-sub">Contact</span>
+    </div>
+    <div class="contact">
+      <a href="https://github.com/tsouhungrey" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">⌥</span>
+        <span class="meta"><span>GitHub</span><b>@tsouhungrey</b></span>
+      </a>
+      <!-- 想换联系邮箱，改下面 href 和文字里的地址即可 -->
+      <a href="mailto:tsouhungrey@gmail.com">
+        <span class="ico" aria-hidden="true">✉</span>
+        <span class="meta"><span>Gmail</span><b>tsouhungrey@gmail.com</b></span>
+      </a>
+      <div class="item">
+        <span class="ico" aria-hidden="true">⌂</span>
+        <span class="meta"><span>Location</span><b>武汉 · 珞珈山</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> 邹洪瑞 · Zachary Tsou</span>
+    <span>Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 深浅色切换（记住选择）
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // 滚动入场
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
